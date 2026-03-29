@@ -1,0 +1,11 @@
+../Core/Src/Ui.c:37:1:Ui_GetResetState	4	static
+../Core/Src/Ui.c:37:1:Ui_ResetButton_ISR_Handler	4	static
+../Core/Src/Ui.c:37:1:Ui_GetStopState	4	static
+../Core/Src/Ui.c:37:1:Ui_StopButton_ISR_Handler	4	static
+../Core/Src/Ui.c:37:1:Ui_GetResumeState	4	static
+../Core/Src/Ui.c:37:1:Ui_ResumeButton_ISR_Handler	4	static
+../Core/Src/Ui.c:37:1:Ui_GetEncoderCState	4	static
+../Core/Src/Ui.c:37:1:Ui_EncoderCButton_ISR_Handler	4	static
+../Core/Src/Ui.c:41:6:Ui_EncoderAButton_ISR_Handler	8	static
+../Core/Src/Ui.c:61:6:Ui_Initialize	16	static
+../Core/Src/Ui.c:74:9:Get_Encoder_State	4	static

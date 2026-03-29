@@ -1,0 +1,5 @@
+../Core/Src/Menager.c:49:13:Set_GpioPin	24	static
+../Core/Src/Menager.c:59:16:Get_GpioPin	24	static
+../Core/Src/Menager.c:74:6:Menager_Initalize	32	static
+../Core/Src/Menager.c:89:6:Menager_Loop	4	static
+../Core/Src/Menager.c:93:6:HAL_GPIO_EXTI_Callback	16	static

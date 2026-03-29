@@ -1,0 +1,2 @@
+../Core/Src/fsm_module.c:25:11:FSM_Initialize	8	static
+../Core/Src/fsm_module.c:39:14:FSM_EncodeFSM	16	static

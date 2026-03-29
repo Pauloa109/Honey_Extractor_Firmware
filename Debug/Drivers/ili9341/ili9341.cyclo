@@ -1,0 +1,14 @@
+../Drivers/ili9341/ili9341.c:5:13:ILI9341_Select	1
+../Drivers/ili9341/ili9341.c:9:6:ILI9341_Unselect	1
+../Drivers/ili9341/ili9341.c:13:13:ILI9341_Reset	1
+../Drivers/ili9341/ili9341.c:19:13:ILI9341_WriteCommand	1
+../Drivers/ili9341/ili9341.c:24:13:ILI9341_WriteData	2
+../Drivers/ili9341/ili9341.c:36:13:ILI9341_SetAddressWindow	1
+../Drivers/ili9341/ili9341.c:55:6:ILI9341_Init	1
+../Drivers/ili9341/ili9341.c:211:6:ILI9341_DrawPixel	3
+../Drivers/ili9341/ili9341.c:224:13:ILI9341_WriteChar	4
+../Drivers/ili9341/ili9341.c:243:6:ILI9341_WriteString	5
+../Drivers/ili9341/ili9341.c:269:6:ILI9341_FillRectangle	7
+../Drivers/ili9341/ili9341.c:289:6:ILI9341_FillScreen	1
+../Drivers/ili9341/ili9341.c:293:6:ILI9341_DrawImage	5
+../Drivers/ili9341/ili9341.c:304:6:ILI9341_InvertColors	2
