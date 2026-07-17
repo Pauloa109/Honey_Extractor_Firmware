@@ -15,7 +15,6 @@
 
 /*  System Returns  */
 #include "../Inc/Returns.h"
-
 /*  Fsm States  */
 #include "fsm_states.h"
 
@@ -46,7 +45,7 @@ typedef struct{
 
   t_SM_Delay delayHandler;
 
-}st_fsm;
+} st_fsm;
 
 /*
 ***************************************************************************
@@ -59,7 +58,7 @@ typedef struct{
  * 
  * @param[out]  handler_ptr  Pointer to the State Handler array
  *
- * @return  Indicates if the process was done successfully .
+ * @return  Indicates if the process was done successfully.
  * @retval  RET_OK  All went well
  */
 et_Return FSM_Config(t_FSM_State_Handler *handler_ptr);

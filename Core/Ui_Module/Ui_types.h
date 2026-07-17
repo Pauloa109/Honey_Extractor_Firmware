@@ -35,7 +35,7 @@
 /*FOREACH       (NAME       |   PIN             |   PORT            |   GENERATE ISR IMPLEMENTATION FLAG )       \   */
 #define FOREACH_BUTTON(BUTTON)                                                                      \
     BUTTON      (Reset,     RESETBUTTON_PIN,    RESETBUTTON_PORT,   GENERATE_ISR            )       \
-    BUTTON      (Stop,      STOPBUTTON_PIN,     STOPBUTTON_PORT,    DO_NOT_GENERATE_ISR     )       \
+    BUTTON      (Stop,      STOPBUTTON_PIN,     STOPBUTTON_PORT,    GENERATE_ISR            )       \
     BUTTON      (Resume,    RESUMEBUTTON_PIN,   RESUMEBUTTON_PORT,  GENERATE_ISR            )       \
     BUTTON      (EncoderA,  ENCODER_A_PIN,      ENCODER_A_PORT,     DO_NOT_GENERATE_ISR     )       \
 /*  BUTTON      (EncoderB,  ENCODER_B_PIN,      ENCODER_B_PORT,     GENERATE_ISR            ) */    \
@@ -72,33 +72,21 @@ typedef void    (*t_Display_Draw_Rectangle)         (uint16_t x, uint16_t y,
 typedef void    (*t_Display_Draw_Text)              (const char* text, const uint8_t *font, 
                                                     uint16_t x, uint16_t y, uint16_t color, uint16_t bgcolor);
 
-/*
-***************************************************************************
-* ISR Functions 
-***************************************************************************
-*/
+/*****************************************************************************/
+/** Structt types                                                            */
+/*****************************************************************************/
 
-/* ISR Function Declaration */
-#define BUTTON(name, pin, port, flag)     \
-    void Ui_##name##_ISR_Handler();
-
-FOREACH_BUTTON(BUTTON) 
-
-#undef BUTTON
-
-/*
-***************************************************************************
-* Public Functions
-***************************************************************************
-*/
-
-/* Get and Clear Functions Declaration */
-#define BUTTON(name, pin, port, flag)   \
-    uint8_t Ui_Get_##name##_State();    \
-    void Ui_Clear_##name##_State();
-
-FOREACH_BUTTON(BUTTON) 
-
-#undef BUTTON
+//Configuration struct definition
+typedef struct{
+    t_GpioPin_Set                       Set_GPIOPin;                    //Leds and Buzzer
+    t_GpioPin_Read                      Get_GPIOPin;                    //Movement Butons
+    
+    t_Display_Init                      Display_Init;
+    t_Display_Draw_Horizontal_Line      Display_Draw_Horizontal_Line;
+    t_Display_Draw_Vertical_Line        Display_Draw_Vertical_Line;
+    t_Display_Draw_Rectangle            Display_Draw_Rectangle;
+    t_Display_Draw_Text                 Display_DrawText;
+    
+} st_UiConfig;
 
 #endif /* __UI_TYPES_H__ */

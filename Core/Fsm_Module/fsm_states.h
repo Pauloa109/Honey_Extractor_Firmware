@@ -49,6 +49,10 @@ typedef enum{
 ***************************************************************************
 */
 
+extern float ki;
+extern float kp;
+
+
 /**
  * @brief   State handler function.
  * 
@@ -67,5 +71,11 @@ FOREACH_STATE(GENERATE_STATE_HANDLER)
 * @return  None.
 */
 void FSM_Period_Elapsed(void);
+
+void FSM_Second_elapsed(void);
+
+void FSM_Register_GridTick(void);
+
+void FSM_Clear_TimeLastPulse(void);
 
 #endif /* __FSM_STATES_H__ */

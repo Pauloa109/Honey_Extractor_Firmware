@@ -42,8 +42,8 @@ static void Set_GpioPin(uint16_t pin, uint32_t port, uint8_t state){
   GPIO_TypeDef *port_ptr;
 
   port_ptr = (GPIO_TypeDef *)(GPIOA_BASE + offset * port);
-
-  HAL_GPIO_WritePin(port_ptr, 1 << pin, (GPIO_PinState)state);
+  
+  HAL_GPIO_WritePin(port_ptr, pin , (GPIO_PinState)state);
 }
 
 static uint8_t Get_GpioPin(uint16_t pin, uint32_t port){
@@ -53,7 +53,7 @@ static uint8_t Get_GpioPin(uint16_t pin, uint32_t port){
 
   port_ptr = (GPIO_TypeDef *)(GPIOA_BASE + offset * port);
 
-  return HAL_GPIO_ReadPin(port_ptr, 1 << pin);
+  return HAL_GPIO_ReadPin(port_ptr, pin );
 }
 
 /*
@@ -61,10 +61,9 @@ static uint8_t Get_GpioPin(uint16_t pin, uint32_t port){
 * Public Functtion 
 ***************************************************************************
 */  
-void Menager_Initalize(void){
-  
-  //Initiates all the config structs
-  st_UiConfig st_ui_config;
+void Menager_Initalize(void)
+{
+  st_UiConfig st_ui_config;                     //Initiates all the config structs
 
   st_ui_config.Set_GPIOPin =                    Set_GpioPin;
   st_ui_config.Get_GPIOPin =                    Get_GpioPin;
@@ -77,37 +76,50 @@ void Menager_Initalize(void){
   Ui_Initialize(st_ui_config);
  
   FSM_Initialize();
+  HAL_TIM_Base_Start_IT(&htim3);
+} 
 
-  HAL_TIM_Base_Start_IT(&htim1);
-}
-
-void Menager_Loop(void){
+void Menager_Loop(void)
+{
   FSM_EncodeFSM();
 }
 
 void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin){
-  if (GPIO_Pin == RESET_BUTTON_PIN_Pin){
+  if (GPIO_Pin == RESETBUTTON_PIN){
     Ui_Reset_ISR_Handler();
   }
-  else if (GPIO_Pin == STOP_BUTTON_PIN_Pin){
+  else if (GPIO_Pin == STOPBUTTON_PIN){
     Ui_Stop_ISR_Handler();
   }
-  else if (GPIO_Pin == RESUME_BUTTON_PIN_Pin){
-    Ui_Resume_ISR_Handler();
+  else if (GPIO_Pin == RESUMEBUTTON_PIN){
+     Ui_Resume_ISR_Handler();
   }
-  else if (GPIO_Pin == ENCODER_A_Pin){
+  else if (GPIO_Pin == ENCODER_A_PIN){
      Ui_EncoderA_ISR_Handler();
   }
- /* else if (GPIO_Pin == ENCODER_B_Pin){
+ /* else if (GPIO_Pin == ENCODER_B_PIN){
     Ui_EncoderB_ISR_Handler();
   }*/
-  else if (GPIO_Pin == ENCODER_C_Pin){
+  else if (GPIO_Pin == ENCODER_C_PIN){
     Ui_EncoderC_ISR_Handler();
+  }
+  else if (GPIO_Pin == SPEED_SENSOR_PIN){
+    Ui_Speed_Sensor_ISR_Handler();
+  }
+  else if (GPIO_Pin == ZERO_CROSS_PIN){
+    FSM_Register_GridTick();
   }
 }
 
 void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim){
-    if (htim->Instance == TIM1) {
-        FSM_Period_Elapsed();
+    if (htim->Instance == TIM3) 
+    {
+      FSM_Period_Elapsed();
     }
+
+    else if (htim->Instance == TIM4)
+    {
+      FSM_Second_elapsed();
+    }
+
 }

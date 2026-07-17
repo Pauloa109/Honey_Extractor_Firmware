@@ -16,38 +16,43 @@
 #define GPIO_PORTB                         1   
 #define GPIO_PORTC                         2   
 #define GPIO_PORTD                         3   
+//resume
+#define RESUMELED_PIN                        ( 1 << 4 )  
+#define RESUMELED_PORT                       GPIO_PORTA   
+#define RESUMEBUTTON_PIN                     ( 1 << 3 )
+#define RESUMEBUTTON_PORT                    GPIO_PORTA   
 
-#define RESETLED_PIN                       4   
-#define RESETLED_PORT                      GPIO_PORTA   
-#define RESETBUTTON_PIN                    3
-#define RESETBUTTON_PORT                   GPIO_PORTA   
+//reset
+#define RESETLED_PIN                        ( 1 << 0 )    
+#define RESETLED_PORT                       GPIO_PORTB   
+#define RESETBUTTON_PIN                     ( 1 << 7 ) 
+#define RESETBUTTON_PORT                    GPIO_PORTA   
+//stop
+#define STOPLED_PIN                         ( 1 << 6 )    
+#define STOPLED_PORT                        GPIO_PORTA   
+#define STOPBUTTON_PIN                      (1 << 5 ) 
+#define STOPBUTTON_PORT                     GPIO_PORTA   
+ 
 
-#define STOPLED_PIN                        6   
-#define STOPLED_PORT                       GPIO_PORTA 
-#define STOPBUTTON_PIN                     5   
-#define STOPBUTTON_PORT                    GPIO_PORTA   
-
-#define RESUMELED_PIN                      0   
-#define RESUMELED_PORT                     GPIO_PORTB   
-#define RESUMEBUTTON_PIN                   7   
-#define RESUMEBUTTON_PORT                  GPIO_PORTA   
-
-#define ENCODER_A_PIN                      1   
+#define ENCODER_A_PIN                      (1 << 1 )   
 #define ENCODER_A_PORT                     GPIO_PORTB   
 
-#define ENCODER_B_PIN                      2   
+#define ENCODER_B_PIN                      (1 << 2 )   
 #define ENCODER_B_PORT                     GPIO_PORTB   
 
-#define ENCODER_C_PIN                      13   
+#define ENCODER_C_PIN                      (1 << 13 )   
 #define ENCODER_C_PORT                     GPIO_PORTB   
 
-#define BUZZER_PIN                         2   
+#define BUZZER_PIN                         (1 << 2 )    
 #define BUZZER_PORT                        GPIO_PORTA   
 
-#define ZERO_CROSS_PIN                     8   
+#define ZERO_CROSS_PIN                     (1 << 8 )   
 #define ZERO_CROSS_PORT                    GPIO_PORTA   
 
-#define SSR_PIN                            15   
+#define SPEED_SENSOR_PIN                   (1 << 14 )   
+#define SPEED_SENSOR_PORT                  GPIO_PORTB  
+
+#define SSR_PIN                            (1 << 15 )   
 #define SSR_PORT                           GPIO_PORTB   
 
 /*

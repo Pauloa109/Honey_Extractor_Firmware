@@ -50,36 +50,36 @@ void MX_GPIO_Init(void)
   __HAL_RCC_GPIOB_CLK_ENABLE();
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOA, Buzzer_Pin|RESET_BUTTON_LED_Pin|RESUME_BUTTON_LED_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOA, Buzzer_Pin|RESUME_BUTTON_LED_Pin|STOP_BUTTON_LED_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOB, STOP_BUTTON_LED_Pin|WP_Pin|SSR_Pin|LED_Pin
-                          |DC_Pin|RESET_Pin|CS_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOB, RESET_BUTTON_LED_Pin|WP_Pin|LED_Pin|DC_Pin
+                          |RESET_Pin|CS_Pin, GPIO_PIN_RESET);
 
-  /*Configure GPIO pins : Buzzer_Pin RESET_BUTTON_LED_Pin RESUME_BUTTON_LED_Pin */
-  GPIO_InitStruct.Pin = Buzzer_Pin|RESET_BUTTON_LED_Pin|RESUME_BUTTON_LED_Pin;
+  /*Configure GPIO pins : Buzzer_Pin RESUME_BUTTON_LED_Pin STOP_BUTTON_LED_Pin */
+  GPIO_InitStruct.Pin = Buzzer_Pin|RESUME_BUTTON_LED_Pin|STOP_BUTTON_LED_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
   HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
 
-  /*Configure GPIO pins : RESET_BUTTON_PIN_Pin RESUME_BUTTON_PIN_Pin STOP_BUTTON_PIN_Pin ZERO_CROSS_Pin */
-  GPIO_InitStruct.Pin = RESET_BUTTON_PIN_Pin|RESUME_BUTTON_PIN_Pin|STOP_BUTTON_PIN_Pin|ZERO_CROSS_Pin;
+  /*Configure GPIO pins : RESUME_BUTTON_PIN_Pin STOP_BUTTON_PIN_Pin RESET_BUTTON_PIN_Pin */
+  GPIO_InitStruct.Pin = RESUME_BUTTON_PIN_Pin|STOP_BUTTON_PIN_Pin|RESET_BUTTON_PIN_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_IT_RISING;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
 
-  /*Configure GPIO pins : STOP_BUTTON_LED_Pin WP_Pin SSR_Pin LED_Pin
-                           DC_Pin RESET_Pin CS_Pin */
-  GPIO_InitStruct.Pin = STOP_BUTTON_LED_Pin|WP_Pin|SSR_Pin|LED_Pin
-                          |DC_Pin|RESET_Pin|CS_Pin;
+  /*Configure GPIO pins : RESET_BUTTON_LED_Pin WP_Pin LED_Pin DC_Pin
+                           RESET_Pin CS_Pin */
+  GPIO_InitStruct.Pin = RESET_BUTTON_LED_Pin|WP_Pin|LED_Pin|DC_Pin
+                          |RESET_Pin|CS_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
   HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
 
-  /*Configure GPIO pins : ENCODER_A_Pin ENCODER_C_Pin SPEED_SENSOR_Pin */
-  GPIO_InitStruct.Pin = ENCODER_A_Pin|ENCODER_C_Pin|SPEED_SENSOR_Pin;
+  /*Configure GPIO pins : ENCODER_A_Pin ENCODER_C_Pin */
+  GPIO_InitStruct.Pin = ENCODER_A_Pin|ENCODER_C_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_IT_RISING;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
@@ -89,6 +89,18 @@ void MX_GPIO_Init(void)
   GPIO_InitStruct.Mode = GPIO_MODE_IT_FALLING;
   GPIO_InitStruct.Pull = GPIO_PULLUP;
   HAL_GPIO_Init(ENCODER_B_GPIO_Port, &GPIO_InitStruct);
+
+  /*Configure GPIO pin : SPEED_SENSOR_Pin */
+  GPIO_InitStruct.Pin = SPEED_SENSOR_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_IT_RISING;
+  GPIO_InitStruct.Pull = GPIO_PULLUP;
+  HAL_GPIO_Init(SPEED_SENSOR_GPIO_Port, &GPIO_InitStruct);
+
+  /*Configure GPIO pin : ZERO_CROSS_Pin */
+  GPIO_InitStruct.Pin = ZERO_CROSS_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_IT_RISING_FALLING;
+  GPIO_InitStruct.Pull = GPIO_PULLUP;
+  HAL_GPIO_Init(ZERO_CROSS_GPIO_Port, &GPIO_InitStruct);
 
   /* EXTI interrupt init*/
   HAL_NVIC_SetPriority(EXTI1_IRQn, 0, 0);

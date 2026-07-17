@@ -54,6 +54,7 @@ target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
 
 add_subdirectory(Core/Ui_Module)
 add_subdirectory(Core/Fsm_Module)
+add_subdirectory(Core/Memory)
 
 # Add project symbols (macros)
 target_compile_definitions(${CMAKE_PROJECT_NAME} PRIVATE
